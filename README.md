@@ -1,6 +1,15 @@
 # DRIL Classification Benchmark
 
+[![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue)](https://huggingface.co/spaces/AI-RESEARCHER-2024/DRIL-Classification-Benchmark)
+
 A comprehensive deep learning benchmark for **Diabetic Retinopathy-related Inner Layer (DRIL)** detection on OCT imaging. This repository compares five CNN/ViT architectures against a fine-tuned RETFound foundation model using 5-fold cross-validation with held-out test evaluation.
+
+---
+
+## Interactive Demo
+
+You can try the fine-tuned RETFound ensemble models directly in your browser without any setup. 
+**[Launch the live Gradio app on Hugging Face Spaces](https://huggingface.co/spaces/AI-RESEARCHER-2024/DRIL-Classification-Benchmark)**
 
 ---
 
@@ -39,11 +48,6 @@ dril-classification-benchmark/
 |
 |-- scripts/
 |   |-- download_weights.py         # Helper to download model weights from Google Drive
-|
-|-- huggingface_demo/
-|   |-- app.py                      # Gradio demo application
-|   |-- requirements.txt            # HuggingFace Space dependencies
-|   |-- README.md                   # HuggingFace Space card
 |
 |-- results/
 |   |-- (generated outputs: .xlsx, .csv, .png are saved here by the training scripts)
