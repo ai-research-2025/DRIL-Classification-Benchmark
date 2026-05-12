@@ -1,0 +1,81 @@
+# Training Configuration
+# Shared hyperparameters across all models in this benchmark.
+# Individual notebooks may override specific values.
+
+data:
+  image_size: 224
+  batch_size: 16
+  num_workers: 2
+  random_seed: 42
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  classes:
+    - nodril   # label 0
+    - dril     # label 1
+
+augmentation:
+  train:
+    resize: 256               # resize before crop
+    random_crop: 224
+    horizontal_flip: 0.5
+    vertical_flip: 0.3
+    rotation_degrees: 20
+    brightness: 0.3
+    contrast: 0.3
+    saturation: 0.1
+    affine_translate: 0.1
+    affine_scale: [0.9, 1.1]
+    random_erasing: 0.25
+  val_test:
+    resize: 224
+
+tta:
+  enabled: true
+  views:
+    - base
+    - horizontal_flip
+    - vertical_flip
+    - rotation_10deg
+
+mixup:
+  enabled: true
+  alpha: 0.2
+  apply_probability: 0.5
+
+optimizer:
+  type: AdamW
+  weight_decay: 0.05
+
+scheduler:
+  type: warmup_cosine
+  warmup_epochs: 5
+
+loss:
+  type: label_smoothing_bce
+  smoothing: 0.1
+  pos_weight_auto: true   # computed as N_nodril / N_dril
+
+cross_validation:
+  n_splits: 5
+  shuffle: true
+  train_val_ratio: 0.85   # 85% train / 15% val within each fold
+
+retfound:
+  model_name: RETFound_mae
+  drop_path_rate: 0.2
+  global_pool: true
+  num_epochs_cv: 30
+  num_epochs_ft: 40
+  strategies:
+    baseline:
+      freeze: all_except_head
+      lr: 1.0e-3
+    conservative:
+      unfreeze_top_blocks: 4
+      head_lr: 5.0e-5
+      body_lr: 5.0e-6
+    moderate:
+      unfreeze_top_blocks: 8
+      head_lr: 2.0e-5
+      body_lr: 2.0e-6
